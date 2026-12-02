@@ -23,6 +23,12 @@ dependencies = [
 open-computer-use-mcp = "open_computer_use.server:main"
 open-computer-use = "open_computer_use.server:main"
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "pyyaml>=6",
+]
+
 [tool.setuptools.packages.find]
 include = ["open_computer_use*"]
 
