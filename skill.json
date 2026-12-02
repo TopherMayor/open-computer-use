@@ -3,7 +3,7 @@
   "description": "Self-hosted Computer Use MCP server for desktop automation — macOS and Linux X11",
   "version": "1.1.0",
   "author": "TopherMayor",
-  "repository": "https://gitea.topherymayor.com/TopherMayor/open-computer-use",
+  "repository": "https://gitea.tophermayor.com/TopherMayor/open-computer-use",
   "keywords": [
     "computer-use",
     "desktop-automation",
