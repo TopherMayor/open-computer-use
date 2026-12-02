@@ -26,7 +26,7 @@ Full background: `docs/maturity-roadmap.md`
 
 ### CI Pipeline
 
-- [ ] GitHub Actions workflow: fake-backend tests on every PR
+- [x] GitHub Actions workflow: fake-backend tests on every PR
 - [ ] Weekly/nightly Docker desktop test run
 - [ ] Code coverage reporting (target: >80% on server.py + backends)
 - [ ] Lint + typecheck gate (ruff, mypy)

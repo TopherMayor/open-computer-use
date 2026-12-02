@@ -27,6 +27,7 @@ def run_cmd(cmd: list[str], timeout: int = 10) -> tuple[int, str]:
         return -1, ""
 
 
+@unittest.skipUnless(os.path.isdir("/home/testuser"), "desktop-test image only")
 class TestBrowserKayak(unittest.TestCase):
     """Open Chromium, navigate to kayak.com, search for Los Cabos flights."""
 

@@ -12,8 +12,8 @@ import time
 
 os.environ.setdefault("OPEN_CU_BACKEND", "linux-x11")
 
-from open_open_computer_use.backends.linux_x11 import LinuxX11Backend
-from open_open_computer_use.vision import ocr_extract
+from open_computer_use.backends.linux_x11 import LinuxX11Backend
+from open_computer_use.vision import ocr_extract
 
 OUTPUT_DIR = "/home/testuser/repo/test-recordings/flight_search"
 BROWSER = "chromium"
