@@ -1,5 +1,16 @@
 # Testing Guide
 
+## Checks
+
+Install with `pip install -e ".[dev]"` and run `./scripts/check.sh` from the repo root.
+
+```bash
+pip install -e ".[dev]"
+./scripts/check.sh
+```
+
+Ruff and mypy are configured in `pyproject.toml`. They are not part of the check because the tree does not pass them.
+
 ## Test Tiers
 
 ### Tier 1: Unit / Fake Backend
@@ -68,18 +79,24 @@ Tests marked `requires_fake` are automatically skipped when running against a re
 
 | File | What it tests |
 |------|--------------|
-| `test_mcp_contract.py` | Server startup, tool listing, schema validation, error handling |
-| `test_desktop_smoke.py` | GUI smoke tests (Docker X11 only) |
-| `test_failure_modes.py` | Backend unavailable, display errors, stale elements |
-| `test_safety.py` | Action budgets, rate limiting, emergency stop |
-| `test_audit.py` | JSONL audit log format and content |
-| `test_clipboard.py` | Clipboard preservation around text input |
-| `test_vision.py` | OCR, screenshot annotation, diff, element descriptions |
-| `test_visual_click.py` | Element matching, scoring, and visual click flow |
-| `test_linux_parity.py` | Backend interface consistency |
-| `test_coverage_gaps.py` | Edge cases in tool handlers |
-| `test_unit_coverage.py` | Unit tests for individual components |
-| `test_recording.py` | Docker recording infrastructure validation |
+| `tests/test_audit.py` | JSONL audit log format and content |
+| `tests/test_browser_kayak.py` | Chromium kayak.com flight search in the desktop-test image |
+| `tests/test_clipboard.py` | Clipboard preservation around text input |
+| `tests/test_coverage_gaps.py` | Edge cases in tool handlers |
+| `tests/test_desktop_smoke.py` | GUI smoke tests (Docker X11 only) |
+| `tests/test_failure_modes.py` | Backend unavailable, display errors, stale elements |
+| `tests/test_improvements.py` | Handler edge cases and JSON-RPC notifications |
+| `tests/test_linux_desktop_live.py` | Live GTK checks on a Linux X11 desktop |
+| `tests/test_linux_parity.py` | Backend interface consistency |
+| `tests/test_mcp_contract.py` | Server startup, tool listing, schema validation, error handling |
+| `tests/test_observability.py` | Latency metrics, failure bundles, and tree snapshots |
+| `tests/test_packaging.py` | Version, package metadata, and console entry points |
+| `tests/test_recording.py` | Docker recording infrastructure validation |
+| `tests/test_safety.py` | Action budgets, rate limiting, emergency stop |
+| `tests/test_tree_quality.py` | Tree paths, filters, truncation, and role summaries |
+| `tests/test_unit_coverage.py` | Unit tests for individual components |
+| `tests/test_vision.py` | OCR, screenshot annotation, diff, element descriptions |
+| `tests/test_visual_click.py` | Element matching, scoring, and visual click flow |
 
 ## Video Recording Artifacts
 
@@ -88,7 +105,7 @@ When running `./docker/desktop-test/run-and-record.sh`:
 - `test-recordings/desktop-test.mp4` — video of the entire test run
 - `test-recordings/*.png` — failure screenshots (captured automatically by `conftest.py`)
 
-Video files are gitignored (`test-recordings/*.mp4`). The `test-recordings/` directory is kept in the repo via `.gitkeep`.
+`.gitignore` ignores `test-recordings/*.mp4` and `test-recordings/*.gif` except `test-recordings/desktop-test.mp4` and `test-recordings/desktop-test.gif`. It also ignores `test-recordings/*.png`.
 
 ## Interpreting Results
 

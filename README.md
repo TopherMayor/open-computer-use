@@ -113,7 +113,7 @@ Add to your MCP config:
 {
   "mcpServers": {
     "open-computer-use": {
-      "command": "./scripts/run_computer_use_mcp.sh",
+      "command": "./scripts/run_open_computer_use_mcp.sh",
       "cwd": "/path/to/open-computer-use"
     }
   }
@@ -154,26 +154,11 @@ See [docs/TESTING.md](docs/TESTING.md) for details.
 
 ## Testing
 
-```
-236 tests across 12 test files — 227 pass locally (fake backend), 9 desktop smoke tests run in Docker
-
-test_audit.py ..............    audit logging
-test_clipboard.py ...........    clipboard preservation
-test_coverage_gaps.py ......    edge cases and error paths
-test_desktop_smoke.py ......    real GTK app interaction (Docker)
-test_failure_modes.py ......    graceful degradation
-test_linux_parity.py .......    macOS/Linux backend parity
-test_mcp_contract.py .......    MCP JSON-RPC protocol
-test_recording.py ..........    video recording infrastructure
-test_safety.py .............    budgets, rate limiting, emergency stop
-test_unit_coverage.py ......    backend internals
-test_vision.py .............    screenshot analysis and OCR
-test_visual_click.py .......    natural language element targeting
-```
+Run `./scripts/check.sh`. See [docs/TESTING.md](docs/TESTING.md).
 
 ```bash
 # Run locally (fake backend)
-python3 -m pytest
+./scripts/check.sh
 
 # Run with Docker desktop tests
 cd docker/desktop-test && docker compose run --rm desktop-tests
@@ -223,7 +208,7 @@ open_computer_use/
   audit.py             structured JSONL audit logging
   types.py             shared type definitions
 docker/desktop-test/   containerized Linux test environment
-tests/                 236 tests across 12 files
+tests/                 see ./scripts/check.sh and docs/TESTING.md
 docs/                  architecture, testing, maturity roadmap, implementation plans
 docs/plans/            implementation plans, bugfix docs, test plans
 ```

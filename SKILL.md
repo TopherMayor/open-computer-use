@@ -60,4 +60,4 @@ Linux users: install AT-SPI2, xdotool, wmctrl, and tesseract-ocr via your packag
 
 ## Optional Legacy CLI
 
-`open_computer_use.py` is an older autonomous task loop that delegates screen interpretation to a vision model. It is not used by the MCP server. Install `requirements-agent.txt` only if you want that optional legacy path.
+`open_computer_use_cli.py` is an older autonomous task loop that delegates screen interpretation to a vision model. It is not used by the MCP server. Install `requirements-agent.txt` only if you want that optional legacy path.
